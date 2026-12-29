@@ -125,6 +125,12 @@
       background: #fff;
     }
 
+    /* Image thumbnails: fixed width, natural height, capped so tall figures don't stretch the row */
+    img.paper-thumb {
+      height: auto;
+      max-height: 200px;
+    }
+
     .paper-thumb-placeholder {
       width: 224px;
       height: 126px;
@@ -145,6 +151,46 @@
     .paper-thumb-placeholder strong {
       color: #333;
       font-size: 17px;
+    }
+
+    details.pub-year {
+      margin-left: calc(2% + 15px);
+      margin-top: 4px;
+    }
+
+    details.pub-year > summary {
+      display: block;
+      list-style: none;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    details.pub-year > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.pub-year > summary::before {
+      content: "\25B6";
+      display: inline-block;
+      width: 1.2em;
+      font-size: 0.75em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    details.pub-year[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    details.pub-year > summary:hover {
+      color: var(--text-heading);
+    }
+
+    details.pub-year > table.paper {
+      margin-left: -15px !important;
     }
 
     .segment-splat-video-crop {
@@ -289,6 +335,7 @@
   <h4 class="text-primary" id="news"><font color = 'red';><I>What's New</I></font></h4>
     <!-- <a href="https://"> CVPR </a> --> 
     <!-- I accepted the invitation to serve as Program Committee member of IEEE MIPR 2019. -->
+    [2026.12] 2 papers accepted by <a href="https://iclr.cc/"> <strong>ICLR</strong> 2027</a>: <a href="https://arxiv.org/abs/2608.23486"><i>GeoWAM</i></a> and <a href="https://arxiv.org/abs/2605.11459"><i>Pace-and-Path Correction for VLA Models</i></a>. <br>
     [2026.08] Our Paper <a href="https://link.springer.com/article/10.1007/s10462-026-11671-x"><i>Spatial Intelligence in VLMs: A Comprehensive Survey</i></a> is accepted to <strong>Artificial Intelligence Review</strong> (Impact Factor: 18.8). [<a href="https://vulab-ai.com/projects/awesome-spatial-vlms/">Webpage</a>] [<a href="https://github.com/vulab-ai/Awesome-Spatial-VLMs">Github</a>] <br>
     [2026.07] 2 papers accepted at <a href="https://2026.acmmm.org/index.html"> <strong>ACM MM (Oral)</strong> 2026</a> and <a href="https://eccv.ecva.net/"> <strong>ECCV</strong> 2026</a>. <br>
     [2026.05] I have been honored with the <strong>UCITE Glennan Fellowship</strong> for the 2026-2027 academic year. <br>
@@ -317,7 +364,7 @@
     <!-- <p>[July 2019] <span class="glyphicon glyphicon-plane"></span>&nbsp;  Travel to Florence, Italy - ACL 2019 <br> <p> -->
     
     <a data-toggle="modal" href="#morenews">[...] More</a> <br>  
-    <br><font color = 'red';><strong>Openings: </strong> I am continuously looking for highly-motivated Master students and Interns to work on computer vision and machine learning (e.g., 3D vision, VLM, VLA, generative models). Please send me your CV if interested. </font><br> 
+    <!-- <br><font color = 'red';><strong>Openings: </strong> I am continuously looking for highly-motivated Master students and Interns to work on computer vision and machine learning (e.g., 3D vision, VLM, VLA, generative models). Please send me your CV if interested. </font><br>  -->
       <div class="modal fade" id="morenews" tabindex="-1" role="dialog" aria-hidden="true"> <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
@@ -456,9 +503,10 @@
   <ul> 
     <li><strong>Area Chair:</strong>
     <ul> 
-      <li> <strong>ACL</strong> (2025-2026) </li>
-      <li> <strong>ICLR</strong> (2026) </li>
-      <li> <strong>NeurIPS</strong> (2025-2026) </li>
+      <li> <strong>ACL</strong> (2025-2027) </li>
+      <li> <strong>ICLR</strong> (2026-2027) </li>
+      <li> <strong>ICML</strong> (2026-2027) </li>
+      <li> <strong>NeurIPS</strong> (2025-2027) </li>
     </ul>
   </ul> 
   <ul> 
@@ -496,7 +544,7 @@
     <tbody>
 
 	  <!--Preprint-->
-    <tr>
+    <!-- <tr>
       <td colspan="2">
         <strong>Preprints</strong>
         <ul>
@@ -507,7 +555,7 @@
           <li>Causal3D: A Comprehensive Benchmark for Causal Learning from Visual Data</li>
         </ul>
       </td>
-    </tr>
+    </tr> -->
 
     <!--Conferences & Journals-->
     <tr>
@@ -516,54 +564,153 @@
       </td>
     </tr>
 
+  </tbody></table>
+
+<details class="pub-year" open>
+  <summary>2027</summary>
+  <table border="0" width="100%" class="paper" style="border-collapse:separate; border-spacing:15px; margin-left: 2%;">
+    <tbody>
+
+    <!--GeoWAM27-->
     <tr>
-      <td colspan="2">
-        <strong><u>2026</u></strong>
-        <ul>
-          <li><a href="https://arxiv.org/pdf/2503.23137">When 'YES' Meets 'BUT': Can Large Models Comprehend Contradictory Humor Through Comparative Reasoning?</a><br>
-          <span style="font-style: italic;"> IEEE Transactions on Pattern Analysis and Machine Intelligence </span> (<strong>TPAMI</strong>), 2026 <br>
-          Tuo Liang, Zhe Hu, Jing Li, Hao Zhang, Yiren Lu, Yunlai Zhou, Yiren Qiao, Disheng Liu, Jierui Peng, Jing Ma, <strong>Yu Yin</strong><br>
-          </li>
-
-          <li>Filling the Unseen: Holistic Scene Extrapolation via 3D Gaussian Splatting<br>
-          <span style="font-style: italic;"> ACM International Conference on Multimedia </span> (<strong>ACM MM</strong>), 2026 <font color = 'red';><strong>[Oral]</strong></font><br>
-          Yunlai Zhou, Yiren Lu, Tuo Liang, Disheng Liu, Vipin Chaudhary, <strong>Yu Yin</strong><br>
-          </li>
-
-
-          <li><a href="https://link.springer.com/article/10.1007/s10462-026-11671-x">Spatial Intelligence in Vision-Language Models: A Comprehensive Survey</a><br>
-          <span style="font-style: italic;"> Artificial Intelligence Review </span> (Impact Factor: 18.8), 2026 <br>
-          Disheng Liu, Tuo Liang, Zhe Hu, Jierui Peng, Yiren Lu, Yi Xu, Yun Fu, <strong>Yu Yin</strong><br>
-          <a href="https://link.springer.com/article/10.1007/s10462-026-11671-x" class="label label-success">Paper</a>
-          <a href="https://vulab-ai.com/projects/awesome-spatial-vlms/" class="label label-info">Webpage</a>
-          <a href="https://github.com/vulab-ai/Awesome-Spatial-VLMs" class="label label-warning">Code</a>
-          </li>
-
-          <li><a href="https://arxiv.org/abs/2602.19323">DefenseSplat: Enhancing the Robustness of 3D Gaussian Splatting via Frequency-Aware Filtering</a><br>
-          <span style="font-style: italic;"> European Conference on Computer Vision </span> (<strong>ECCV</strong>), 2026 <br>
-          Yiran Qiao, Yiren Lu, Yunlai Zhou, Rui Yang, Linlin Hou, <strong>Yu Yin</strong>, Jing Ma<br>
-          <!-- <a href="https://arxiv.org/pdf/2602.19323" class="label label-success">Paper</a>
-          <a href="https://arxiv.org/abs/2602.19323" class="label label-success">arXiv</a> -->
-          </li>
-
-          <li><a href="https://icml.cc/virtual/2026/poster/66548">Expo-GS: Exposure-Aware Signed Distance Function in Gaussian Splatting for High Dynamic Range</a><br>
-          <span style="font-style: italic;"> International Conference on Machine Learning </span> (<strong>ICML</strong>), 2026 <br>
-          Chaoda Song, Yiren Lu, Xinpeng Li, Yunlai Zhou, Yanyan Zhang, <strong>Yu Yin</strong>, Vipin Chaudhary<br>
-          </li>
-
-          <li><a href="https://arxiv.org/pdf/2602.05143">HugRAG: Hierarchical Causal Knowledge Graph Design for RAG</a><br>
-          <span style="font-style: italic;"> International Conference on Machine Learning </span> (<strong>ICML</strong>), 2026 <br>
-          Nengbo Wang, Tuo Liang, Vikash Singh, Chaoda Song, Van Yang, <strong>Yu Yin</strong>, Jing Ma, Jagdip Singh, Vipin Chaudhary<br>
-          </li>
-          </ul>
+      <td>
+        <img src="./paper/ICLR_2027_GeoWAM.png" alt="GeoWAM teaser: video vs. geometry world models" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://yiren-lu.com/project_pages/geowam/">GeoWAM: Visual Geometry World Action Models for Autonomous Driving</a></papertitle> <br><br>
+        Yiren Lu, Xin Ye, Jiaming Liu, Philip Jacobson, Jin Yao, Yi-chung Chen, Liam Merino, Dhruva Dixith Kurra, Min Cai, Tom Lampo, <strong>Yu Yin</strong>, Danhua Guo, Burhan Yaman<br>
+        <span style="font-style: italic;"> International Conference on Learning Representations </span> (<strong>ICLR</strong>), 2027 <br>
+        <a href="https://arxiv.org/pdf/2608.23486" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2608.23486" class="label label-success">arXiv</a>
+        <a href="https://yiren-lu.com/project_pages/geowam/" class="label label-info">Webpage</a>
+        <br><br>
       </td>
     </tr>
 
+    <!--PPC27-->
     <tr>
-      <td colspan="2">
-        <strong><u>2025</u></strong>
+      <td>
+        <img src="./paper/ICLR_2027_PPC.png" alt="Pace-and-Path Correction framework" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://arxiv.org/abs/2605.11459">Overcoming Dynamics-Blindness: Training-Free Pace-and-Path Correction for VLA Models</a></papertitle> <br><br>
+        Yanyan Zhang, Chaoda Song, Vikash Singh, Xinpeng Li, Kai Ye, Zhe Hu, Zhongzhu Pu, Disheng Liu, <strong>Yu Yin</strong>, Vipin Chaudhary<br>
+        <span style="font-style: italic;"> International Conference on Learning Representations </span> (<strong>ICLR</strong>), 2027 <br>
+        <a href="https://arxiv.org/pdf/2605.11459" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2605.11459" class="label label-success">arXiv</a>
+        <a href="https://github.com/YanyanZhang3106/PPC" class="label label-warning">Code</a>
+        <a href="https://huggingface.co/datasets/yanyanzhang/MoveBench" class="label label-default">Dataset</a>
+        <br><br>
       </td>
     </tr>
+
+  </tbody></table>
+</details>
+
+<details class="pub-year" open>
+  <summary>2026</summary>
+  <table border="0" width="100%" class="paper" style="border-collapse:separate; border-spacing:15px; margin-left: 2%;">
+    <tbody>
+
+    <!--YesButV2TPAMI26-->
+    <tr>
+      <td>
+        <img src="./paper/TPAMI_2026_YesBut.png" alt="YesBut overview" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://ieeexplore.ieee.org/abstract/document/11498593">When 'YES' Meets 'BUT': Can Large Models Comprehend Contradictory Humor Through Comparative Reasoning?</a></papertitle> <br><br>
+        Tuo Liang, Zhe Hu, Jing Li, Hao Zhang, Yiren Lu, Yunlai Zhou, Yiren Qiao, Disheng Liu, Jierui Peng, Jing Ma, <strong>Yu Yin</strong><br>
+        <span style="font-style: italic;"> IEEE Transactions on Pattern Analysis and Machine Intelligence </span> (<strong>TPAMI</strong>), 2026 <br>
+        <a href="https://ieeexplore.ieee.org/abstract/document/11498593" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2503.23137" class="label label-success">arXiv</a>
+        <a href="https://vulab-ai.com/projects/yesbut-v2/" class="label label-info">Webpage</a>
+        <br><br>
+      </td>
+    </tr>
+
+    <!--FillingUnseenMM26-->
+    <tr>
+      <td>
+        <img src="./paper/ACMMM_2026_FillingUnseen.png" alt="Filling the Unseen teaser" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://arxiv.org/abs/2609.13262">Filling the Unseen: Holistic Scene Extrapolation via 3D Gaussian Splatting</a></papertitle> <br><br>
+        Yunlai Zhou, Yiren Lu, Tuo Liang, Disheng Liu, Vipin Chaudhary, <strong>Yu Yin</strong><br>
+        <span style="font-style: italic;"> ACM International Conference on Multimedia </span> (<strong>ACM MM</strong>), 2026 <font color = 'red';><strong>[Oral]</strong></font><br>
+        <a href="https://arxiv.org/pdf/2609.13262" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2609.13262" class="label label-success">arXiv</a>
+        <br><br>
+      </td>
+    </tr>
+
+    <!--SpatialSurveyAIR26-->
+    <tr>
+      <td>
+        <img src="./paper/AIR_2026_SpatialSurvey.jpg" alt="Spatial Intelligence in VLMs survey overview" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://link.springer.com/article/10.1007/s10462-026-11671-x">Spatial Intelligence in Vision-Language Models: A Comprehensive Survey</a></papertitle> <br><br>
+        Disheng Liu, Tuo Liang, Zhe Hu, Jierui Peng, Yiren Lu, Yi Xu, Yun Fu, <strong>Yu Yin</strong><br>
+        <span style="font-style: italic;"> Artificial Intelligence Review </span> (Impact Factor: 18.8), 2026 <br>
+        <a href="https://link.springer.com/article/10.1007/s10462-026-11671-x" class="label label-success">Paper</a>
+        <a href="https://vulab-ai.com/projects/awesome-spatial-vlms/" class="label label-info">Webpage</a>
+        <a href="https://github.com/vulab-ai/Awesome-Spatial-VLMs" class="label label-warning">Code</a>
+        <br><br>
+      </td>
+    </tr>
+
+    <!--DefenseSplatECCV26-->
+    <tr>
+      <td>
+        <img src="./paper/ECCV_2026_DefenseSplat.png" alt="DefenseSplat overview" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://arxiv.org/abs/2602.19323">DefenseSplat: Enhancing the Robustness of 3D Gaussian Splatting via Frequency-Aware Filtering</a></papertitle> <br><br>
+        Yiran Qiao, Yiren Lu, Yunlai Zhou, Rui Yang, Linlin Hou, <strong>Yu Yin</strong>, Jing Ma<br>
+        <span style="font-style: italic;"> European Conference on Computer Vision </span> (<strong>ECCV</strong>), 2026 <br>
+        <a href="https://arxiv.org/pdf/2602.19323" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2602.19323" class="label label-success">arXiv</a>
+        <br><br>
+      </td>
+    </tr>
+
+    <!--ExpoGSICML26-->
+    <tr>
+      <td>
+        <img src="./paper/ICML_2026_ExpoGS.png" alt="Expo-GS motivation" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://proceedings.mlr.press/v306/song26o.html">Expo-GS: Exposure-Aware Signed Distance Function in Gaussian Splatting for High Dynamic Range</a></papertitle> <br><br>
+        Chaoda Song, Yiren Lu, Xinpeng Li, Yunlai Zhou, Yanyan Zhang, <strong>Yu Yin</strong>, Vipin Chaudhary<br>
+        <span style="font-style: italic;"> International Conference on Machine Learning </span> (<strong>ICML</strong>), 2026 <br>
+        <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/song26o/song26o.pdf" class="label label-success">Paper</a>
+        <a href="https://icml.cc/virtual/2026/poster/66548" class="label label-info">Poster</a>
+        <br><br>
+      </td>
+    </tr>
+
+    <!--HugRAGICML26-->
+    <tr>
+      <td>
+        <img src="./paper/ICML_2026_HugRAG.png" alt="HugRAG pipeline" class="paper-thumb paper-thumb-contain">
+      </td>
+      <td>
+        <papertitle><a href="https://arxiv.org/abs/2602.05143">HugRAG: Hierarchical Causal Knowledge Graph Design for RAG</a></papertitle> <br><br>
+        Nengbo Wang, Tuo Liang, Vikash Singh, Chaoda Song, Van Yang, <strong>Yu Yin</strong>, Jing Ma, Jagdip Singh, Vipin Chaudhary<br>
+        <span style="font-style: italic;"> International Conference on Machine Learning </span> (<strong>ICML</strong>), 2026 <br>
+        <a href="https://arxiv.org/pdf/2602.05143" class="label label-success">Paper</a>
+        <a href="https://arxiv.org/abs/2602.05143" class="label label-success">arXiv</a>
+        <br><br>
+      </td>
+    </tr>
+
+  </tbody></table>
+</details>
+
+<details class="pub-year">
+  <summary>2025</summary>
+  <table border="0" width="100%" class="paper" style="border-collapse:separate; border-spacing:15px; margin-left: 2%;">
+    <tbody>
 
     <!--SegmentThenSplat25-->
     <tr>
@@ -590,7 +737,7 @@
     <!--PraxisVLM25-->
     <tr>
       <td>
-        <img src="https://github.com/Derekkk/Praxis-VLM/raw/main/assets/intro_figure.jpg" alt="Praxis-VLM overview" class="paper-thumb paper-thumb-contain">
+        <img src="./paper/NeurIPS_2025_PraxisVLM.jpg" alt="Praxis-VLM overview" class="paper-thumb paper-thumb-contain">
       </td>
       <td>
         <papertitle><a href="https://arxiv.org/abs/2503.16965">Praxis-VLM: Vision-Grounded Decision Making via Text-Driven Reinforcement Learning</a></papertitle> <br><br>
@@ -729,11 +876,13 @@
       </td>
     </tr>
 
-    <tr>
-      <td colspan="2">
-        <strong><u>2024 & before</u></strong>
-      </td>
-    </tr>
+  </tbody></table>
+</details>
+
+<details class="pub-year">
+  <summary>2024 &amp; before</summary>
+  <table border="0" width="100%" class="paper" style="border-collapse:separate; border-spacing:15px; margin-left: 2%;">
+    <tbody>
 
     
     <!--YESBUT24-->
@@ -1477,10 +1626,11 @@
               </div>
         </div>
   </ul>
+</details>
 <hr/>
 
 
-<p><span class="STYLE189 STYLE263">Created on 2019/10/01. Last update : 2025/08/25</span></p>
+<p><span class="STYLE189 STYLE263">Created on 2019/10/01. Last update : 2026/12/29</span></p>
 <div style='margin:1% 30% 1% 30%'>
   <!-- <p>    
   <a href="https://clustrmaps.com/site/1b0h9"  title="Visit tracker"><img src="//www.clustrmaps.com/map_v2.png?d=GiDrPWoG3lMZDBc9YjT9O7Dih0JJe5hgvTCgWflrrzs&cl=ffffff" /></a>
